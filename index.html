@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Calculadora Retrô</title>
+  <style>
+    :root {
+      --bg-page: #2b2926;
+      --body-light: #e5dfd1;
+      --body-dark: #c9c1ae;
+      --body-shadow: #9e9582;
+      --lcd-bg: #8fa382;
+      --lcd-dark: #1d2618;
+      --lcd-ghost: rgba(29, 38, 24, 0.08);
+      --btn-num: #f4f1e8;
+      --btn-num-shadow: #b8b09d;
+      --btn-op: #5a5751;
+      --btn-op-shadow: #33312d;
+      --btn-ac: #d96b38;
+      --btn-ac-shadow: #99431b;
+      --btn-eq: #2f6b55;
+      --btn-eq-shadow: #1b4234;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #3d3934, var(--bg-page));
+      font-family: 'Courier New', Courier, monospace;
+      padding: 16px;
+    }
+
+    .calculator {
+      width: 100%;
+      max-width: 360px;
+      background: linear-gradient(160deg, var(--body-light), var(--body-dark));
+      border-radius: 22px;
+      padding: 20px 18px 24px;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.55),
+        inset 0 2px 3px rgba(255, 255, 255, 0.7),
+        inset 0 -8px 0 var(--body-shadow);
+      border: 2px solid #8a8270;
+    }
+
+    /* Topo: Marca + Painel Solar */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      color: #2f2d29;
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 1px;
+      color: #5e594f;
+      font-weight: bold;
+    }
+
+    .solar-panel {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      width: 88px;
+      height: 26px;
+      background: #3a2d24;
+      border-radius: 4px;
+      border: 2px solid #6b6457;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+    }
+
+    .solar-cell {
+      border-right: 1px solid #594638;
+      background: linear-gradient(180deg, #4b392d, #2d221b);
+    }
+
+    .solar-cell:last-child {
+      border-right: none;
+    }
+
+    /* Tela LCD */
+    .screen-frame {
+      background: #3b3832;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow:
+        inset 0 4px 10px rgba(0, 0, 0, 0.7),
+        0 1px 0 rgba(255, 255, 255, 0.5);
+      margin-bottom: 14px;
+    }
+
+    .lcd {
+      position: relative;
+      background: var(--lcd-bg);
+      border-radius: 5px;
+      padding: 10px 12px 8px;
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.35);
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .lcd-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: bold;
+      color: var(--lcd-dark);
+      opacity: 0.8;
+      min-height: 16px;
+    }
+
+    .lcd-value {
+      font-size: 2.35rem;
+      font-weight: bold;
+      color: var(--lcd-dark);
+      line-height: 1;
+      letter-spacing: 2px;
+      text-align: right;
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      z-index: 1;
+    }
+
+    .lcd-ghost {
+      position: absolute;
+      right: 12px;
+      bottom: 8px;
+      font-size: 2
